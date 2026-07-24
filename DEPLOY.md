@@ -33,14 +33,14 @@ Tempo estimado: 30–40 minutos. Tudo pode ser feito no plano gratuito para come
 
 A Vercel publica a partir de um repositório.
 
+O repositório git local já está pronto (commit inicial feito). Falta só:
+
 1. Crie uma conta em <https://github.com> (se não tiver).
-2. Crie um repositório **privado** chamado `marieta-live-os`.
-3. Na pasta do projeto, rode (o GitHub mostra esses mesmos comandos ao criar o repo):
+2. Crie um repositório **privado** chamado `marieta-live-os` (sem README).
+3. Na pasta do projeto, rode:
 
    ```
    git remote add origin https://github.com/SEU-USUARIO/marieta-live-os.git
-   git add -A
-   git commit -m "Marieta Live OS"
    git push -u origin main
    ```
 

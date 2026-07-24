@@ -56,15 +56,21 @@ Para produção local: `npm run build` e `npm start`.
 ## Arquitetura
 
 - **Next.js 16** (App Router, Turbopack) + TypeScript + Tailwind 4
-- **Banco:** SQLite via módulo nativo `node:sqlite` do Node 24 — zero dependência
-  nativa; arquivo em `data/marieta.db` (WAL). A modelagem (produtos, sessões,
-  fila, favoritos, apresentações, estado da live) foi desenhada para migrar
-  direto para PostgreSQL/Supabase na Fase 3.
-- **Tempo real:** a tela da live e o apresentador assinam `GET /api/live/stream`
-  (Server-Sent Events); qualquer ação do operador propaga em ~250 ms.
+- **Banco:** Postgres, com dois drivers pela mesma camada (`src/lib/db.ts`):
+  - produção (Vercel): `DATABASE_URL` → **Supabase** via `pg`
+  - desenvolvimento: sem `DATABASE_URL` → **PGlite** (Postgres em WASM) em
+    `data/pgdata`, sem instalar nada
+  - o schema é criado automaticamente no primeiro acesso (`src/lib/schema.ts`)
+- **Tempo real:** as telas fazem polling leve de `GET /api/live/state?since=N`
+  a cada 500 ms — resposta mínima quando nada mudou; compatível com serverless.
 - **Autenticação:** hash scrypt + sessão em banco; `src/proxy.ts` bloqueia rotas
   sem cookie.
 - Preços são armazenados em **centavos** (inteiro).
+
+## Publicação
+
+Guia completo em [DEPLOY.md](DEPLOY.md) — Supabase + Vercel + DNS no registro.br
+para `www.sistema.marietasemijoias.com.br`.
 
 ## Próximas fases (PRD)
 
