@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbfaf8;
+  --ink: #1a1713;
+  --muted: #8a8378;
+  --line: #e9e5de;
+  --gold: #a67c52;
+  --danger: #b04a3a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: "Didot", "Bodoni MT", "Playfair Display", "Cormorant Garamond", Georgia, serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.input {
+  @apply w-full border border-line bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-gold;
+}
+
+.btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-ink bg-ink px-5 py-2.5 text-xs font-medium tracking-[0.15em] uppercase text-white transition-opacity hover:opacity-80 disabled:cursor-default disabled:opacity-40;
+}
+
+.btn-ghost {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line bg-transparent px-4 py-2 text-xs font-medium tracking-[0.15em] uppercase text-ink transition-colors hover:border-ink disabled:cursor-default disabled:opacity-40;
+}
+
+.card {
+  @apply border border-line bg-white;
+}
+
+.label {
+  @apply mb-1.5 block text-[11px] font-medium tracking-[0.18em] uppercase text-muted;
+}
+
+::selection {
+  background: var(--gold);
+  color: white;
+}
