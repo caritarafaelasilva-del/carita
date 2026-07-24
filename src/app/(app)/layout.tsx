@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
-import { LogoutButton, NavLinks } from "./nav";
+import { ROLE_LABELS } from "@/lib/roles";
+import { UserActions, NavLinks } from "./nav";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await getSessionUser();
@@ -18,11 +19,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </span>
           </Link>
         </div>
-        <NavLinks />
+        <NavLinks isAdmin={user.role === "administrador"} />
         <div className="border-t border-line px-6 py-5">
           <p className="text-sm">{user.name}</p>
-          <p className="text-[11px] tracking-[0.15em] uppercase text-muted">{user.role}</p>
-          <LogoutButton />
+          <p className="text-[11px] tracking-[0.15em] uppercase text-muted">
+            {ROLE_LABELS[user.role] ?? user.role}
+          </p>
+          <UserActions userId={user.id} />
         </div>
       </aside>
       <main className="min-w-0 flex-1 px-10 py-9">{children}</main>

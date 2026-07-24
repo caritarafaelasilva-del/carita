@@ -53,12 +53,23 @@ async function init(): Promise<Backend> {
   return backend;
 }
 
-// Singleton por processo (sobrevive ao HMR e é reaproveitado entre invocações warm na Vercel)
+// Singleton por processo (sobrevive ao HMR e é reaproveitado entre invocações warm na Vercel).
+// Se a inicialização falhar (ex.: lock momentâneo do PGlite), o cache é limpo
+// para a próxima chamada tentar de novo em vez de repetir o erro para sempre.
 const g = globalThis as unknown as { __marietaPg?: Promise<Backend> };
 
+function getBackend(): Promise<Backend> {
+  if (!g.__marietaPg) {
+    g.__marietaPg = init().catch((err) => {
+      g.__marietaPg = undefined;
+      throw err;
+    });
+  }
+  return g.__marietaPg;
+}
+
 export function query<T extends Row = Row>(text: string, params?: unknown[]): Promise<T[]> {
-  if (!g.__marietaPg) g.__marietaPg = init();
-  return g.__marietaPg.then((b) => b.query(text, params)) as Promise<T[]>;
+  return getBackend().then((b) => b.query(text, params)) as Promise<T[]>;
 }
 
 export async function queryOne<T extends Row = Row>(
